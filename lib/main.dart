@@ -1,94 +1,55 @@
 import 'package:flutter/material.dart';
-import 'welcome.dart'; // Menghubungkan ke file Welcome
 
-void main() {
-  runApp(const MainApp());
-}
+// Removed void main() to avoid conflict with main.dart
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class Profile extends StatelessWidget {
+  const Profile({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: welcome(),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Profile Picture"),
+        backgroundColor: Colors.blueAccent,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Widget Ikon (Bisa dianggap sebagai foto profil)
+            const Icon(Icons.account_circle, size: 100, color: Colors.blue),
+
+            // Widget Teks Nama
+            const Text(
+              "Eni Lutfianisa",
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+
+            // Widget Teks Deskripsi
+            const Text("Siswa SMK Multimedia - Belajar Flutter"),
+
+            const SizedBox(height: 20), // Memberi jarak kosong
+            // Widget Row untuk info tambahan
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: const [
+                Icon(Icons.location_on, color: Colors.red),
+                SizedBox(width: 8), // Added for consistency with phone row
+                Text("Jakarta, Indonesia"),
+              ],
+            ),
+            const SizedBox(height: 20), // Memberi jarak kosong
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: const [
+                Icon(Icons.phone, color: Colors.red),
+                SizedBox(width: 8),
+                Text("082353238118"),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
-  }
- 
-}
-class  welcome extends StatelessWidget {
-  const welcome({super.key});
-  
-   @override
- Widget build(BuildContext context) {
-  return Scaffold(
-   body: Container(
-    width: double.infinity,
-
-    decoration: const BoxDecoration(
-     //membuat latar gradient
-     gradient: LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [Colors.indigo, Colors.blueAccent],
-     ),
-    ),
-    child: Column(
-     mainAxisAlignment: MainAxisAlignment.center,
-     children: [
-      //simbol dan logo
-      const Icon(
-       Icons.account_balance_wallet,
-       size: 100,
-       color: Colors.white,
-      ),
-      const SizedBox(height: 20),
-      //judul aplikasi
-      const Text(
-       'PersonalHub'      ,
-       style: TextStyle(
-        color: Colors.white,
-        fontSize: 32,
-        fontWeight: FontWeight.bold,
-       ),
-      ),
-      //deskripsi singkat
-      const Padding(
-       padding: EdgeInsets.symmetric(horizontal: 40, vertical: 10),
-       child: Text(
-        'Aplikasi untuk membantu Anda mengelola keuangan pribadi dengan mudah dan efisien.',
-        textAlign: TextAlign.center,
-        style: TextStyle(color: Colors.white70, fontSize: 16),
-       ),
-      ),
-      const SizedBox(height: 50),
-      //tombol mulai (masih statis)
-      ElevatedButton(
-       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.indigo,
-        padding: const EdgeInsets.symmetric(
-         horizontal: 50,
-         vertical: 15,
-        ),
-        shape: RoundedRectangleBorder(
-         borderRadius: BorderRadius.circular(30),
-        ),
-       ),
-       onPressed: () {
-        //aksi saat tombol ditekan
-        print('tombol mulai ditekan');
-
-       },
-       child: const Text(
-        'Mulai Sekarang',
-        style: TextStyle(fontWeight: FontWeight.bold),
-       ),
-      ),
-     ],
-    ),
-   ),
-  );
   }
 }
