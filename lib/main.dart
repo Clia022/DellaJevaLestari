@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'welcome.dart'; // Menghubungkan ke file Welcome
+import 'home.dart';
 
 void main() {
   runApp(const MainApp());
@@ -12,83 +12,95 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: welcome(),
+      home: WelcomeScreen(),
     );
   }
- 
 }
-class  welcome extends StatelessWidget {
-  const welcome({super.key});
-  
-   @override
- Widget build(BuildContext context) {
-  return Scaffold(
-   body: Container(
-    width: double.infinity,
 
-    decoration: const BoxDecoration(
-     //membuat latar gradient
-     gradient: LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [Colors.indigo, Colors.blueAccent],
-     ),
-    ),
-    child: Column(
-     mainAxisAlignment: MainAxisAlignment.center,
-     children: [
-      //simbol dan logo
-      const Icon(
-       Icons.account_balance_wallet,
-       size: 100,
-       color: Colors.white,
-      ),
-      const SizedBox(height: 20),
-      //judul aplikasi
-      const Text(
-       'PersonalHub'      ,
-       style: TextStyle(
-        color: Colors.white,
-        fontSize: 32,
-        fontWeight: FontWeight.bold,
-       ),
-      ),
-      //deskripsi singkat
-      const Padding(
-       padding: EdgeInsets.symmetric(horizontal: 40, vertical: 10),
-       child: Text(
-        'Aplikasi untuk membantu Anda mengelola keuangan pribadi dengan mudah dan efisien.',
-        textAlign: TextAlign.center,
-        style: TextStyle(color: Colors.white70, fontSize: 16),
-       ),
-      ),
-      const SizedBox(height: 50),
-      //tombol mulai (masih statis)
-      ElevatedButton(
-       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.indigo,
-        padding: const EdgeInsets.symmetric(
-         horizontal: 50,
-         vertical: 15,
-        ),
-        shape: RoundedRectangleBorder(
-         borderRadius: BorderRadius.circular(30),
-        ),
-       ),
-       onPressed: () {
-        //aksi saat tombol ditekan
-        print('tombol mulai ditekan');
+class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
 
-       },
-       child: const Text(
-        'Mulai Sekarang',
-        style: TextStyle(fontWeight: FontWeight.bold),
-       ),
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Colors.indigo,
+              Colors.blueAccent,
+            ],
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(
+              Icons.account_balance_wallet,
+              size: 100,
+              color: Colors.white,
+            ),
+            const SizedBox(height: 20),
+
+            const Text(
+              'Wallet',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 40,
+                vertical: 10,
+              ),
+              child: Text(
+                'Aplikasi untuk membantu Anda mengelola keuangan pribadi dengan mudah dan efisien.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white70,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 50),
+
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: Colors.indigo,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 50,
+                  vertical: 15,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+              ),
+              onPressed: () {
+
+                Navigator.push(
+context,
+MaterialPageRoute(builder: (context) => const HomePage()),
+
+);
+              },
+              child: const Text(
+                'Mulai Sekarang',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-     ],
-    ),
-   ),
-  );
+    );
   }
 }
